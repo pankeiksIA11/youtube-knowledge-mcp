@@ -5,7 +5,7 @@ FROM node:24-slim AS build
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm ci --legacy-peer-deps
 
 COPY tsconfig.json tsconfig.build.json ./
 COPY src/ ./src/
